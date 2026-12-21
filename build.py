@@ -81,6 +81,7 @@ def footer(depth: int) -> str:
         <ul>
           <li><a href="{r}company/">About</a></li>
           <li><a href="{r}contact/">Contact</a></li>
+          <li><a href="mailto:hello@researchtokenlabs.com">hello@researchtokenlabs.com</a></li>
           <li><a href="{r}security/">Security</a></li>
           <li><a href="{r}privacy/">Privacy</a></li>
           <li><a href="{r}support/">Support</a></li>
