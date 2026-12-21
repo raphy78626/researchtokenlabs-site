@@ -20,11 +20,11 @@ LOGO = """<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
 </svg>"""
 
 NAV = [
-    ("products", "audit-evidence-exporter/", "Audit Evidence Exporter"),
-    ("qawarden", "qawarden/", "QAWarden"),
-    ("api", "screenshot-api/", "Screenshot API"),
-    ("security", "security/", "Security"),
+    ("solutions", "solutions/", "Solutions"),
+    ("products", "products/", "Products"),
     ("company", "company/", "Company"),
+    ("security", "security/", "Security"),
+    ("support", "support/", "Support"),
 ]
 
 
@@ -39,13 +39,13 @@ def header(depth: int, current: str) -> str:
         f'<a href="{r}{href}"{here if key == current else ""}>{label}</a>'
         for key, href, label in NAV
     )
-    cta = f'<a class="nav-cta" href="{r}support/">Support</a>'
+    cta = f'<a class="nav-cta" href="{r}contact/">Contact us</a>'
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="container">
     <a class="logo" href="{r}">{LOGO}<span>{SITE}</span></a>
     <nav class="nav" aria-label="Main">{links}{cta}</nav>
-    <details class="menu"><summary>Menu</summary><nav aria-label="Main">{links}<a href="{r}support/">Support</a></nav></details>
+    <details class="menu"><summary>Menu</summary><nav aria-label="Main">{links}<a href="{r}contact/">Contact us</a></nav></details>
   </div>
 </header>"""
 
@@ -57,7 +57,16 @@ def footer(depth: int) -> str:
     <div class="footer-grid">
       <div>
         <a class="logo" href="{r}">{LOGO}<span>{SITE}</span></a>
-        <p>Software for teams who need to show their work to auditors, reviewers and customers.</p>
+        <p>Applied AI and software engineering: AI agents, automation, custom software and our own products.</p>
+      </div>
+      <div>
+        <h3>Solutions</h3>
+        <ul>
+          <li><a href="{r}solutions/#agents">AI agents and automation</a></li>
+          <li><a href="{r}solutions/#llm">LLM applications</a></li>
+          <li><a href="{r}solutions/#software">Custom software</a></li>
+          <li><a href="{r}solutions/#quality">Test automation</a></li>
+        </ul>
       </div>
       <div>
         <h3>Products</h3>
@@ -68,19 +77,13 @@ def footer(depth: int) -> str:
         </ul>
       </div>
       <div>
-        <h3>Help</h3>
-        <ul>
-          <li><a href="{r}support/">Support</a></li>
-          <li><a href="mailto:support@researchtokenlabs.com">support@researchtokenlabs.com</a></li>
-          <li><a href="https://github.com/raphy78626/screenshot-api/issues">Report an issue</a></li>
-        </ul>
-      </div>
-      <div>
         <h3>Company</h3>
         <ul>
           <li><a href="{r}company/">About</a></li>
+          <li><a href="{r}contact/">Contact</a></li>
           <li><a href="{r}security/">Security</a></li>
           <li><a href="{r}privacy/">Privacy</a></li>
+          <li><a href="{r}support/">Support</a></li>
         </ul>
       </div>
     </div>

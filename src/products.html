@@ -1,0 +1,48 @@
+<!-- {"path": "products/", "title": "Products", "description": "Software products from Research Token Labs: the Audit Evidence Exporter for Confluence, QAWarden and the Screenshot API for AI agents.", "nav": "products"} -->
+<section class="page-hero">
+  <div class="container">
+    <h1>Products</h1>
+    <p class="lead">Alongside client work, we build and maintain our own software. Each product does one job well and produces output you can inspect.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="product-row">
+      <div>
+        <span class="status available">Available for Confluence Cloud</span>
+        <h2>Audit Evidence Exporter for Confluence</h2>
+        <p>Export Confluence policies and procedures as timestamped PDF bundles with SHA-256 hashes, ready for SOC 2, ISO 27001 and internal audits. Runs entirely on Atlassian Forge, so your content never leaves your Atlassian site.</p>
+        <a class="more" href="{{root}}audit-evidence-exporter/">Features and pricing</a>
+      </div>
+      <figure class="shot"><img src="{{root}}assets/img/exporter-1.jpg" width="1280" height="800" alt="Audit Evidence Exporter inside Confluence after an export: five pages, each with its version, PDF SHA-256 hash and capture time" loading="lazy"></figure>
+    </div>
+
+    <div class="product-row">
+      <div>
+        <span class="status">Early access</span>
+        <h2>QAWarden</h2>
+        <p>A verification gate for pull requests. QAWarden turns real user sessions into Playwright tests, replays them on every pull request, and tells a real regression apart from an intentional UI change, with evidence attached.</p>
+        <a class="more" href="{{root}}qawarden/">How QAWarden works</a>
+      </div>
+      <figure class="shot dark"><img src="{{root}}assets/img/qawarden-pr-gate.jpg" width="1040" height="460" alt="QAWarden pull request check: a renamed button gets a suggested locator patch, while an HTTP 500 error blocks the merge" loading="lazy"></figure>
+    </div>
+
+    <div class="product-row">
+      <div>
+        <span class="status">Open source, hosted tier coming</span>
+        <h2>Screenshot API</h2>
+        <p>Capture any web page as PNG, JPEG or PDF from your code, or directly from Claude, Cursor and GitHub Copilot through an MCP server.</p>
+        <a class="more" href="{{root}}screenshot-api/">Get started</a>
+      </div>
+      <pre aria-label="Example: add the MCP server to Claude Desktop or Cursor">{
+  "mcpServers": {
+    "screenshot-api": {
+      "command": "npx",
+      "args": ["-y", "screenshot-api-mcp"]
+    }
+  }
+}</pre>
+    </div>
+  </div>
+</section>
