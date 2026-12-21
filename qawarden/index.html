@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QAWarden: pull request verification for Playwright | Research Token Labs</title>
+<meta name="description" content="QAWarden turns real user sessions into Playwright tests, replays them on every pull request, and separates real regressions from intentional UI changes.">
+<link rel="canonical" href="https://researchtokenlabs.com/qawarden/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'><rect width='30' height='30' rx='7' fill='%2312355b'/><path d='M8 9h9.5a4 4 0 0 1 0 8H8z' fill='none' stroke='white' stroke-width='2.4'/><path d='M13.5 17l5 5.5M8 17v5.5' stroke='white' stroke-width='2.4' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="../"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+<rect width="30" height="30" rx="7" fill="#12355b"/>
+<path d="M8 9h9.5a4 4 0 0 1 0 8H8z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M13.5 17l5 5.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M8 17v5.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+</svg><span>Research Token Labs</span></a>
+    <nav class="nav" aria-label="Main"><a href="../audit-evidence-exporter/">Audit Evidence Exporter</a><a href="../qawarden/" aria-current="page">QAWarden</a><a href="../screenshot-api/">Screenshot API</a><a href="../security/">Security</a><a href="../company/">Company</a><a class="nav-cta" href="../support/">Support</a></nav>
+    <details class="menu"><summary>Menu</summary><nav aria-label="Main"><a href="../audit-evidence-exporter/">Audit Evidence Exporter</a><a href="../qawarden/" aria-current="page">QAWarden</a><a href="../screenshot-api/">Screenshot API</a><a href="../security/">Security</a><a href="../company/">Company</a><a href="../support/">Support</a></nav></details>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="container">
+    <div class="crumb"><a href="../">Products</a> / Early access</div>
+    <h1>QAWarden</h1>
+    <p class="lead">AI coding tools write more pull requests than any team can review by hand. QAWarden checks each one against what your users actually do, and blocks the merge only when something is really broken.</p>
+    <div class="actions">
+      <a class="button primary" href="mailto:support@researchtokenlabs.com?subject=QAWarden%20early%20access">Request early access</a>
+      <a class="button secondary" href="#how">How it works</a>
+    </div>
+    <figure class="figure-wide shot dark"><img src="../assets/img/qawarden-pr-gate.jpg" width="1040" height="460" alt="QAWarden pull request check: a renamed button gets a suggested locator patch, while an HTTP 500 error and a JavaScript crash block the merge"></figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>The problem with self-healing tests</h2>
+      <p>Most AI testing tools "heal" a failing test by updating it until it passes. That keeps the build green, including when the failure was a real bug. QAWarden takes the opposite position: a harmless rename gets a suggested fix for a person to approve, and a real failure stays red.</p>
+    </div>
+    <div class="features">
+      <div><h3>Tests from real user journeys</h3><p>Capture sessions with a consent-first browser extension, or import existing Sentry Replay and PostHog recordings. QAWarden groups them into named journeys.</p></div>
+      <div><h3>Plain Playwright you own</h3><p>Every journey exports as a readable Playwright test in TypeScript or Python. The tests live in your repository and run without QAWarden.</p></div>
+      <div><h3>A verdict for every pull request</h3><p>Failures are sorted into real regressions, intentional UI changes matched to the pull request diff, and environment problems, each with the evidence behind it.</p></div>
+      <div><h3>Hard stops on real breakage</h3><p>Server errors, uncaught JavaScript exceptions, accessibility violations and mobile layout breaks block the merge. They're never patched over.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section mist" id="how">
+  <div class="container">
+    <div class="section-head"><h2>How it works</h2></div>
+    <ol class="steps">
+      <li><h3>Capture journeys</h3><p>Record real sessions on approved sites, or import replays you already have. Personal data is masked before anything is saved.</p></li>
+      <li><h3>Review and export</h3><p>Rename and confirm journeys, then export them as Playwright tests with recorded network fixtures for repeatable runs.</p></li>
+      <li><h3>Gate pull requests</h3><p>A GitHub Action replays the journeys on each pull request in your own CI and posts the verdict and evidence as a comment.</p></li>
+    </ol>
+    <figure class="figure-wide shot dark"><img src="../assets/img/qawarden-journeys.jpg" width="1135" height="395" alt="QAWarden journeys list showing two captured user flows with confidence scores and replay and export actions" loading="lazy"><figcaption>Captured journeys, each ready to replay or export as a Playwright test.</figcaption></figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div>
+      <h2>Built to run on your infrastructure</h2>
+      <p class="muted" style="font-size:18px;margin-top:16px">QAWarden runs inside your GitHub Actions runners, not on a hosted browser farm. Your application, credentials and test data stay in your environment.</p>
+    </div>
+    <div class="faq">
+      <details><summary>Does QAWarden run code written by an AI model?</summary><p>No. Suggested fixes are structured locator changes that are validated and rendered into Playwright code. Nothing generated by a model is executed directly.</p></details>
+      <details><summary>How is personal data handled?</summary><p>Emails, phone numbers and card numbers are replaced with realistic test values before storage, so forms still work in replay, and each run records a receipt of what was masked.</p></details>
+      <details><summary>Which test frameworks are supported?</summary><p>Playwright, in TypeScript and Python.</p></details>
+      <details><summary>How do I get access?</summary><p>QAWarden is in early access with a small number of teams. Email us with your stack and how many pull requests you merge a week.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section band">
+  <div class="container band-grid">
+    <div>
+      <h2>Try QAWarden on your repository</h2>
+      <p>We're onboarding a small group of teams and working with each of them directly.</p>
+    </div>
+    <div class="actions">
+      <a class="button primary" href="mailto:support@researchtokenlabs.com?subject=QAWarden%20early%20access">Request early access</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="../"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+<rect width="30" height="30" rx="7" fill="#12355b"/>
+<path d="M8 9h9.5a4 4 0 0 1 0 8H8z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M13.5 17l5 5.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M8 17v5.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+</svg><span>Research Token Labs</span></a>
+        <p>Software for teams who need to show their work to auditors, reviewers and customers.</p>
+      </div>
+      <div>
+        <h3>Products</h3>
+        <ul>
+          <li><a href="../audit-evidence-exporter/">Audit Evidence Exporter</a></li>
+          <li><a href="../qawarden/">QAWarden</a></li>
+          <li><a href="../screenshot-api/">Screenshot API</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Help</h3>
+        <ul>
+          <li><a href="../support/">Support</a></li>
+          <li><a href="mailto:support@researchtokenlabs.com">support@researchtokenlabs.com</a></li>
+          <li><a href="https://github.com/raphy78626/screenshot-api/issues">Report an issue</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Company</h3>
+        <ul>
+          <li><a href="../company/">About</a></li>
+          <li><a href="../security/">Security</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>&copy; 2026 Research Token Labs</span>
+      <span>This site uses no cookies or analytics.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

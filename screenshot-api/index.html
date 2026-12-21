@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenshot API for AI agents | Research Token Labs</title>
+<meta name="description" content="Capture web pages as PNG, JPEG or PDF from Claude, Cursor and other MCP agents. Free to self-host; hosted API coming soon.">
+<link rel="canonical" href="https://researchtokenlabs.com/screenshot-api/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'><rect width='30' height='30' rx='7' fill='%2312355b'/><path d='M8 9h9.5a4 4 0 0 1 0 8H8z' fill='none' stroke='white' stroke-width='2.4'/><path d='M13.5 17l5 5.5M8 17v5.5' stroke='white' stroke-width='2.4' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="../"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+<rect width="30" height="30" rx="7" fill="#12355b"/>
+<path d="M8 9h9.5a4 4 0 0 1 0 8H8z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M13.5 17l5 5.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M8 17v5.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+</svg><span>Research Token Labs</span></a>
+    <nav class="nav" aria-label="Main"><a href="../audit-evidence-exporter/">Audit Evidence Exporter</a><a href="../qawarden/">QAWarden</a><a href="../screenshot-api/" aria-current="page">Screenshot API</a><a href="../security/">Security</a><a href="../company/">Company</a><a class="nav-cta" href="../support/">Support</a></nav>
+    <details class="menu"><summary>Menu</summary><nav aria-label="Main"><a href="../audit-evidence-exporter/">Audit Evidence Exporter</a><a href="../qawarden/">QAWarden</a><a href="../screenshot-api/" aria-current="page">Screenshot API</a><a href="../security/">Security</a><a href="../company/">Company</a><a href="../support/">Support</a></nav></details>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="container split">
+    <div>
+      <div class="crumb"><a href="../">Products</a> / Open source</div>
+      <h1>Screenshot API for AI agents</h1>
+      <p class="lead">Agents read raw HTML, which misses everything rendered by JavaScript. This MCP server lets Claude, Cursor and other agents see the page the way a person does.</p>
+      <div class="actions">
+        <a class="button primary" href="https://www.npmjs.com/package/screenshot-api-mcp">View on npm</a>
+        <a class="button secondary" href="https://github.com/raphy78626/screenshot-api">Source on GitHub</a>
+      </div>
+    </div>
+    <pre aria-label="MCP server configuration">{
+  "mcpServers": {
+    "screenshot-api": {
+      "command": "npx",
+      "args": ["-y", "screenshot-api-mcp"]
+    }
+  }
+}</pre>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Three tools your agent can call</h2>
+      <p>Add the server to Claude Desktop, Cursor or any MCP client, then ask for a screenshot in plain language.</p>
+    </div>
+    <div class="columns">
+      <div><h3><code>take_screenshot</code></h3><p>Returns a PNG or JPEG of any URL that the agent can look at directly.</p></div>
+      <div><h3><code>describe_page</code></h3><p>Returns a screenshot with the page title, main heading and description in one call, saving a round trip.</p></div>
+      <div><h3><code>capture_pdf</code></h3><p>Saves any URL as an A4 PDF, for reports and archiving.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section mist">
+  <div class="container split">
+    <div>
+      <h2>Self-host today, hosted soon</h2>
+      <p class="muted" style="font-size:18px;margin-top:16px">The MCP server is free and runs on your machine, so pages you capture never pass through us. A hosted API, for teams that don't want to run browsers themselves, is in development.</p>
+    </div>
+    <div class="faq">
+      <details><summary>Does it handle JavaScript-heavy pages?</summary><p>Yes. Pages are rendered in a real Chromium browser before capture.</p></details>
+      <details><summary>What happens when a site blocks automated browsers?</summary><p>The tool returns a clear error instead of a blank image, so your agent knows the capture failed.</p></details>
+      <details><summary>How do I hear about the hosted API?</summary><p>Email <a href="mailto:support@researchtokenlabs.com?subject=Hosted%20screenshot%20API">support@researchtokenlabs.com</a> and we'll let you know when it opens.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="../"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+<rect width="30" height="30" rx="7" fill="#12355b"/>
+<path d="M8 9h9.5a4 4 0 0 1 0 8H8z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M13.5 17l5 5.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M8 17v5.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+</svg><span>Research Token Labs</span></a>
+        <p>Software for teams who need to show their work to auditors, reviewers and customers.</p>
+      </div>
+      <div>
+        <h3>Products</h3>
+        <ul>
+          <li><a href="../audit-evidence-exporter/">Audit Evidence Exporter</a></li>
+          <li><a href="../qawarden/">QAWarden</a></li>
+          <li><a href="../screenshot-api/">Screenshot API</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Help</h3>
+        <ul>
+          <li><a href="../support/">Support</a></li>
+          <li><a href="mailto:support@researchtokenlabs.com">support@researchtokenlabs.com</a></li>
+          <li><a href="https://github.com/raphy78626/screenshot-api/issues">Report an issue</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Company</h3>
+        <ul>
+          <li><a href="../company/">About</a></li>
+          <li><a href="../security/">Security</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>&copy; 2026 Research Token Labs</span>
+      <span>This site uses no cookies or analytics.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

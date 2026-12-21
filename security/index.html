@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security | Research Token Labs</title>
+<meta name="description" content="Security practices for Research Token Labs products, including architecture, permissions, data protection and vulnerability disclosure.">
+<link rel="canonical" href="https://researchtokenlabs.com/security/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'><rect width='30' height='30' rx='7' fill='%2312355b'/><path d='M8 9h9.5a4 4 0 0 1 0 8H8z' fill='none' stroke='white' stroke-width='2.4'/><path d='M13.5 17l5 5.5M8 17v5.5' stroke='white' stroke-width='2.4' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="../"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+<rect width="30" height="30" rx="7" fill="#12355b"/>
+<path d="M8 9h9.5a4 4 0 0 1 0 8H8z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M13.5 17l5 5.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M8 17v5.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+</svg><span>Research Token Labs</span></a>
+    <nav class="nav" aria-label="Main"><a href="../audit-evidence-exporter/">Audit Evidence Exporter</a><a href="../qawarden/">QAWarden</a><a href="../screenshot-api/">Screenshot API</a><a href="../security/" aria-current="page">Security</a><a href="../company/">Company</a><a class="nav-cta" href="../support/">Support</a></nav>
+    <details class="menu"><summary>Menu</summary><nav aria-label="Main"><a href="../audit-evidence-exporter/">Audit Evidence Exporter</a><a href="../qawarden/">QAWarden</a><a href="../screenshot-api/">Screenshot API</a><a href="../security/" aria-current="page">Security</a><a href="../company/">Company</a><a href="../support/">Support</a></nav></details>
+  </div>
+</header>
+<main id="main">
+<div class="container">
+<article class="doc">
+  <h1>Security</h1>
+  <p class="meta">Effective 7 December 2026. Security contact: <a href="mailto:support@researchtokenlabs.com?subject=Security%20report">support@researchtokenlabs.com</a></p>
+
+  <p>This page describes how the Audit Evidence Exporter for Confluence is built and operated, and how to report a vulnerability in any Research Token Labs product.</p>
+
+  <h2>Architecture</h2>
+  <ul>
+    <li><strong>No external network access.</strong> The app is built on Atlassian Forge, declares no external fetch permissions and makes no outbound network calls. No Confluence content, metadata or telemetry is sent to external servers.</li>
+    <li><strong>Processing inside your site.</strong> PDF rendering, SHA-256 hashing and ZIP bundling run in Atlassian's Forge runtime, within your Atlassian site.</li>
+    <li><strong>Isolation between customers.</strong> Forge isolates execution and storage for each Confluence Cloud installation.</li>
+  </ul>
+
+  <h2>Access and permissions</h2>
+  <ul>
+    <li><strong>Exports run as the user.</strong> Every interactive request runs under the signed-in user's identity. The app checks that the user can read each page before exporting it, and can edit a page before attaching a bundle to it.</li>
+    <li><strong>Scheduled captures are scoped.</strong> A weekly schedule only covers the space and pages it was set up for, and only authorized users can view or delete it.</li>
+  </ul>
+  <p>The app requests these Atlassian permissions:</p>
+  <table>
+    <thead><tr><th>Permission</th><th>Why it's needed</th></tr></thead>
+    <tbody>
+      <tr><td><code>read:page:confluence</code></td><td>Read the pages you choose, to render PDFs</td></tr>
+      <tr><td><code>read:space:confluence</code></td><td>List spaces and record space keys in the manifest</td></tr>
+      <tr><td><code>read:space-details:confluence</code></td><td>Read space details for space-level exports</td></tr>
+      <tr><td><code>read:user:confluence</code>, <code>read:confluence-user</code></td><td>Show author names in the manifest</td></tr>
+      <tr><td><code>read:confluence-content.permission</code></td><td>Check each user's access before exporting or attaching</td></tr>
+      <tr><td><code>write:confluence-file</code></td><td>Attach a bundle to a page, only when you ask it to</td></tr>
+      <tr><td><code>storage:app</code></td><td>Store schedule settings and export counts in your site</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Data protection</h2>
+  <ul>
+    <li><strong>Encryption.</strong> Atlassian's Forge infrastructure encrypts data in transit (TLS 1.2 or later) and at rest (AES-256).</li>
+    <li><strong>Data minimization.</strong> The app stores no page content, PDFs or email addresses, only optional schedule settings and numeric export counts.</li>
+    <li><strong>Deletion.</strong> Delete a schedule at any time from the app. Uninstalling the app removes all of its stored data.</li>
+  </ul>
+
+  <h2>Evidence integrity</h2>
+  <p>Every bundle contains timestamped PDFs, a <code>manifest.json</code> with the SHA-256 hash of each page's source content and final PDF, and a <code>VERIFICATION.txt</code> with the commands to check them using standard operating system tools.</p>
+
+  <h2>Development practices</h2>
+  <ul>
+    <li>Changes are checked with automated tests and static analysis before they reach production.</li>
+    <li>Dependencies are kept to a minimum, pinned, and audited regularly for known vulnerabilities.</li>
+    <li>The app is maintained to Atlassian Marketplace security requirements, including Atlassian's automated Forge security scanning.</li>
+  </ul>
+
+  <h2>Reporting a vulnerability</h2>
+  <p>If you find a vulnerability or suspect a security incident in any of our products, email <a href="mailto:support@researchtokenlabs.com?subject=Security%20report">support@researchtokenlabs.com</a> with "Security report" in the subject, and include steps to reproduce and the impact.</p>
+  <ul>
+    <li>We acknowledge reports within 48 hours.</li>
+    <li>Confirmed vulnerabilities are fixed within the Atlassian Marketplace security bug fix timelines.</li>
+    <li>If a confirmed incident affects customer data, we notify affected customers and Atlassian within 72 hours, with the scope, impact and remediation.</li>
+  </ul>
+
+  <h2>Related</h2>
+  <p><a href="../privacy/">Privacy policy</a>, <a href="../audit-evidence-exporter/">Audit Evidence Exporter</a> and the <a href="https://www.atlassian.com/trust">Atlassian Trust Center</a>.</p>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="../"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+<rect width="30" height="30" rx="7" fill="#12355b"/>
+<path d="M8 9h9.5a4 4 0 0 1 0 8H8z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M13.5 17l5 5.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M8 17v5.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+</svg><span>Research Token Labs</span></a>
+        <p>Software for teams who need to show their work to auditors, reviewers and customers.</p>
+      </div>
+      <div>
+        <h3>Products</h3>
+        <ul>
+          <li><a href="../audit-evidence-exporter/">Audit Evidence Exporter</a></li>
+          <li><a href="../qawarden/">QAWarden</a></li>
+          <li><a href="../screenshot-api/">Screenshot API</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Help</h3>
+        <ul>
+          <li><a href="../support/">Support</a></li>
+          <li><a href="mailto:support@researchtokenlabs.com">support@researchtokenlabs.com</a></li>
+          <li><a href="https://github.com/raphy78626/screenshot-api/issues">Report an issue</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Company</h3>
+        <ul>
+          <li><a href="../company/">About</a></li>
+          <li><a href="../security/">Security</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>&copy; 2026 Research Token Labs</span>
+      <span>This site uses no cookies or analytics.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

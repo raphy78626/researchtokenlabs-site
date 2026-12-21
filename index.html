@@ -3,165 +3,180 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Research Token Labs: verifiable evidence for software teams</title>
-<meta name="description" content="Research Token Labs builds tools that prove what happened: SHA-256 verified audit evidence for Confluence, and a PR verification gate for Playwright.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f3d3e'/><text x='16' y='22' font-family='Georgia,serif' font-size='17' text-anchor='middle' fill='%23f4efe6'>R</text></svg>">
-<style>
-  :root{
-    --ink:#14201f; --muted:#56635f; --paper:#f6f2ea; --card:#fffdf8; --line:#e2dbcd;
-    --teal:#0f3d3e; --accent:#c2562d; --ok:#2f6f4f;
-    --serif: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-    --sans: ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-    --mono: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
-  a{color:var(--teal)}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
-  header.top{display:flex;align-items:center;justify-content:space-between;padding:26px 0}
-  .brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:20px;text-decoration:none;color:var(--ink)}
-  .mark{width:34px;height:34px;border-radius:8px;background:var(--teal);color:var(--paper);display:grid;place-items:center;font-family:var(--serif);font-size:19px}
-  nav a{margin-left:26px;text-decoration:none;color:var(--muted);font-size:15px}
-  nav a:hover{color:var(--ink)}
-  .hero{padding:72px 0 64px;border-bottom:1px solid var(--line)}
-  .eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-  h1{font-family:var(--serif);font-weight:500;font-size:clamp(38px,5.4vw,62px);line-height:1.06;letter-spacing:-.01em;margin:14px 0 22px;max-width:15ch}
-  .lede{font-size:19px;color:var(--muted);max-width:58ch;margin:0}
-  .hash{margin-top:34px;font-family:var(--mono);font-size:13px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-  .hash code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 9px;color:var(--teal)}
-  section.product{padding:76px 0;border-bottom:1px solid var(--line)}
-  .grid{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
-  .grid.flip{grid-template-columns:1.15fr 1fr}
-  .grid.flip .copy{order:2}
-  .tag{display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.04em;padding:4px 10px;border-radius:999px;border:1px solid currentColor}
-  .tag.live{color:var(--ok)} .tag.oss{color:var(--accent)} .tag.soon{color:var(--muted)}
-  h2{font-family:var(--serif);font-weight:500;font-size:clamp(28px,3.4vw,38px);line-height:1.15;margin:16px 0 14px}
-  .copy p{color:var(--muted);margin:0 0 18px}
-  ul.points{list-style:none;padding:0;margin:0 0 26px}
-  ul.points li{padding:9px 0 9px 26px;border-top:1px solid var(--line);position:relative;font-size:16px}
-  ul.points li:last-child{border-bottom:1px solid var(--line)}
-  ul.points li::before{content:"";position:absolute;left:4px;top:19px;width:8px;height:8px;border-radius:2px;background:var(--teal)}
-  .actions{display:flex;gap:12px;flex-wrap:wrap}
-  .btn{display:inline-block;padding:11px 18px;border-radius:8px;text-decoration:none;font-size:15px;font-weight:600}
-  .btn.primary{background:var(--teal);color:var(--paper)}
-  .btn.primary:hover{background:#0b2e2f}
-  .btn.ghost{border:1px solid var(--line);color:var(--ink);background:var(--card)}
-  .btn.ghost:hover{border-color:var(--muted)}
-  figure{margin:0}
-  figure img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:0 1px 0 rgba(0,0,0,.03),0 18px 40px -22px rgba(20,32,31,.35)}
-  figcaption{font-size:13.5px;color:var(--muted);margin-top:10px}
-  .soon-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:34px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
-  .soon-card h2{margin-top:12px}
-  .soon-card pre{margin:0;font:13px/1.7 var(--mono);color:var(--teal);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow:auto}
-  section.contact{padding:76px 0 40px}
-  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  .cell{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
-  .cell h3{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px;font-weight:500}
-  .cell p{margin:0;font-size:15.5px}
-  footer{padding:30px 0 50px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-  @media (max-width:860px){
-    .grid,.grid.flip{grid-template-columns:1fr;gap:34px}
-    .grid.flip .copy{order:0}
-    .soon-card{grid-template-columns:1fr}
-    .contact-grid{grid-template-columns:1fr}
-    nav a{margin-left:16px}
-    .hero{padding:48px 0 44px}
-  }
-  @media (max-width:520px){ nav{display:none} }
-</style>
+<title>Research Token Labs: software that leaves evidence</title>
+<meta name="description" content="Research Token Labs builds the Audit Evidence Exporter for Confluence, QAWarden for pull request verification, and a screenshot API for AI agents.">
+<link rel="canonical" href="https://researchtokenlabs.com/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'><rect width='30' height='30' rx='7' fill='%2312355b'/><path d='M8 9h9.5a4 4 0 0 1 0 8H8z' fill='none' stroke='white' stroke-width='2.4'/><path d='M13.5 17l5 5.5M8 17v5.5' stroke='white' stroke-width='2.4' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="./assets/site.css">
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <a class="brand" href="#"><span class="mark">R</span>Research Token Labs</a>
-    <nav>
-      <a href="#exporter">Audit Evidence Exporter</a>
-      <a href="#qawarden">QAWarden</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
-
-  <section class="hero">
-    <div class="eyebrow">Verifiable evidence for software teams</div>
-    <h1>Tools that prove what happened.</h1>
-    <p class="lede">Auditors want proof of what a policy said and when. Reviewers want proof that a pull request didn't break checkout. We build small, focused tools that produce evidence anyone can check for themselves, with no black boxes.</p>
-    <div class="hash"><span>every export ships with</span><code>sha256&nbsp;e49a7de525026b29…</code><span>you can check it yourself</span></div>
-  </section>
-
-  <section class="product" id="exporter">
-    <div class="grid">
-      <div class="copy">
-        <span class="tag live">Confluence Cloud app</span>
-        <h2>Audit Evidence Exporter for Confluence</h2>
-        <p>Export Confluence policy and procedure pages as timestamped PDF bundles with SHA-256 hashes, for SOC&nbsp;2, ISO&nbsp;27001 and internal audits.</p>
-        <ul class="points">
-          <li>One ZIP per export: PDFs, <code>manifest.json</code> and plain-text verification steps</li>
-          <li>Auditors verify with <code>shasum -a 256</code> or <code>Get-FileHash</code>, no special software</li>
-          <li>Runs entirely on Atlassian Forge: your content never leaves your Atlassian site</li>
-          <li>Weekly scheduled capture; 30-day free trial through the Atlassian Marketplace</li>
-        </ul>
-        <div class="actions">
-          <a class="btn primary" href="https://raphy78626.github.io/screenshot-api/audit-evidence/">Product details</a>
-          <a class="btn ghost" href="https://raphy78626.github.io/screenshot-api/privacy">Privacy</a>
-          <a class="btn ghost" href="https://raphy78626.github.io/screenshot-api/security">Security</a>
-        </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="./"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+<rect width="30" height="30" rx="7" fill="#12355b"/>
+<path d="M8 9h9.5a4 4 0 0 1 0 8H8z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M13.5 17l5 5.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M8 17v5.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+</svg><span>Research Token Labs</span></a>
+    <nav class="nav" aria-label="Main"><a href="./audit-evidence-exporter/">Audit Evidence Exporter</a><a href="./qawarden/">QAWarden</a><a href="./screenshot-api/">Screenshot API</a><a href="./security/">Security</a><a href="./company/">Company</a><a class="nav-cta" href="./support/">Support</a></nav>
+    <details class="menu"><summary>Menu</summary><nav aria-label="Main"><a href="./audit-evidence-exporter/">Audit Evidence Exporter</a><a href="./qawarden/">QAWarden</a><a href="./screenshot-api/">Screenshot API</a><a href="./security/">Security</a><a href="./company/">Company</a><a href="./support/">Support</a></nav></details>
+  </div>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <h1>Software that leaves evidence.</h1>
+      <p class="lead">Auditors, reviewers and customers increasingly ask teams to prove what happened, not just say it. Research Token Labs builds focused tools that produce that proof, in formats anyone can check without trusting us.</p>
+      <div class="actions">
+        <a class="button primary" href="audit-evidence-exporter/">Explore the Audit Evidence Exporter</a>
+        <a class="button secondary" href="support/">Contact support</a>
       </div>
-      <figure>
-        <img src="img/exporter.jpg" width="1280" height="800" alt="Audit Evidence Exporter inside Confluence: an export of five pages, each listed with its version, PDF SHA-256 hash and capture time">
-        <figcaption>An export: every page with its version, PDF hash and capture time.</figcaption>
-      </figure>
     </div>
-  </section>
-
-  <section class="product" id="qawarden">
-    <div class="grid flip">
-      <div class="copy">
-        <span class="tag oss">Open source · early access</span>
-        <h2>QAWarden: a verification gate for AI-written pull requests</h2>
-        <p>AI tools write more pull requests than ever. QAWarden checks each one in real Chromium with Playwright, and never lets a real bug pass as a harmless UI change.</p>
-        <ul class="points">
-          <li>Turns real user sessions into plain Playwright tests you own (TypeScript or Python)</li>
-          <li>Tells a real regression from an intentional UI change or a flaky environment</li>
-          <li>Blocks the merge on server errors, JavaScript crashes and layout breaks, with evidence</li>
-          <li>Runs in your own GitHub Actions; personal data is masked before anything is stored</li>
-        </ul>
-        <div class="actions">
-          <a class="btn primary" href="mailto:support@researchtokenlabs.com?subject=QAWarden%20early%20access">Request early access</a>
-        </div>
+    <div class="receipt" role="img" aria-label="Example verification of an evidence bundle: three policy PDFs, each matching the SHA-256 hash recorded in its manifest">
+      <div class="receipt-top"><span><strong>audit-evidence-2026-12-01.zip</strong></span><span>3 of 3 verified</span></div>
+      <div class="receipt-row">
+        <span class="receipt-file">access-control-policy.pdf</span><span class="receipt-ok">&#10003; Matches</span>
+        <span class="receipt-hash">4a7d40bc8fa8b53907300267344cfdf7a23cce3e099d1fefd175c19d819f0f0c</span>
       </div>
-      <figure>
-        <img src="img/qawarden-gate.jpg" width="1400" height="875" alt="QAWarden pull request check: a renamed button gets a suggested locator patch, while an HTTP 500 and a JavaScript crash block the merge">
-        <figcaption>A pull request check: a renamed button gets a suggested patch, while a server error blocks the merge.</figcaption>
-      </figure>
+      <div class="receipt-row">
+        <span class="receipt-file">incident-response-runbook.pdf</span><span class="receipt-ok">&#10003; Matches</span>
+        <span class="receipt-hash">332c8acbc56d543b77b1654aef47df98361220d6966db0bfc4536dd409e63c48</span>
+      </div>
+      <div class="receipt-row">
+        <span class="receipt-file">vendor-management-policy.pdf</span><span class="receipt-ok">&#10003; Matches</span>
+        <span class="receipt-hash">29b7f05cc672910232ca363cdd70f35a5dea4bdd3900cb842c0be43e5ca97749</span>
+      </div>
+      <div class="receipt-foot">Checked against <code>manifest.json</code> with <code>shasum -a 256</code>. No special software needed.</div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="product" id="api">
-    <div class="soon-card">
+<section class="section mist">
+  <div class="container">
+    <div class="section-head">
+      <h2>Products</h2>
+      <p>Each product does one job well, keeps your data where it already lives, and gives you output you can inspect.</p>
+    </div>
+
+    <div class="product-row">
       <div>
-        <span class="tag soon">Coming soon · hosted tier</span>
-        <h2>Screenshot API for AI agents</h2>
-        <p style="color:var(--muted);margin:0">Turn any URL into a PNG, JPEG or PDF from code, or straight from Claude, Cursor and Copilot through an MCP server. The npm package is available today; a hosted API is on the way.</p>
+        <span class="status available">Available for Confluence Cloud</span>
+        <h3 style="font-size:28px">Audit Evidence Exporter for Confluence</h3>
+        <p>Export Confluence policies and procedures as timestamped PDF bundles with SHA-256 hashes, ready for SOC 2, ISO 27001 and internal audits. Runs entirely on Atlassian Forge, so your content never leaves your Atlassian site.</p>
+        <a class="more" href="audit-evidence-exporter/">Features and pricing</a>
       </div>
-      <pre>npx screenshot-api-mcp</pre>
+      <figure class="shot"><img src="assets/img/exporter-1.jpg" width="1280" height="800" alt="Audit Evidence Exporter inside Confluence after an export: five pages, each with its version, PDF SHA-256 hash and capture time" loading="lazy"></figure>
     </div>
-  </section>
 
-  <section class="contact" id="contact">
-    <div class="eyebrow">Support</div>
-    <h2 style="margin-bottom:28px">Talk to a person.</h2>
-    <div class="contact-grid">
-      <div class="cell"><h3>Email</h3><p><a href="mailto:support@researchtokenlabs.com">support@researchtokenlabs.com</a></p></div>
-      <div class="cell"><h3>Hours</h3><p>Monday to Friday, 10:00–18:00 IST (UTC+5:30). First response within one business day.</p></div>
-      <div class="cell"><h3>Issues</h3><p><a href="https://github.com/raphy78626/screenshot-api/issues">GitHub issue tracker</a></p></div>
+    <div class="product-row">
+      <div>
+        <span class="status">Early access</span>
+        <h3 style="font-size:28px">QAWarden</h3>
+        <p>A verification gate for pull requests. QAWarden turns real user sessions into Playwright tests, replays them on every pull request, and tells a real regression apart from an intentional UI change, with evidence attached.</p>
+        <a class="more" href="qawarden/">How QAWarden works</a>
+      </div>
+      <figure class="shot dark"><img src="assets/img/qawarden-pr-gate.jpg" width="1040" height="460" alt="QAWarden pull request check: a renamed button gets a suggested locator patch, while an HTTP 500 error blocks the merge" loading="lazy"></figure>
     </div>
-  </section>
 
-  <footer>
-    <span>© 2026 Research Token Labs</span>
-    <span>This site sets no cookies and runs no trackers.</span>
-  </footer>
-</div>
+    <div class="product-row">
+      <div>
+        <span class="status">Open source, hosted tier coming</span>
+        <h3 style="font-size:28px">Screenshot API</h3>
+        <p>Capture any web page as PNG, JPEG or PDF from your code, or directly from Claude, Cursor and GitHub Copilot through an MCP server.</p>
+        <a class="more" href="screenshot-api/">Get started</a>
+      </div>
+      <pre aria-label="Example: add the MCP server to Claude Desktop or Cursor">{
+  "mcpServers": {
+    "screenshot-api": {
+      "command": "npx",
+      "args": ["-y", "screenshot-api-mcp"]
+    }
+  }
+}
+<span class="c">// Tools: take_screenshot, describe_page, capture_pdf</span></pre>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>How we build</h2>
+    </div>
+    <div class="columns">
+      <div>
+        <h3>Your data stays where it is</h3>
+        <p>The Audit Evidence Exporter runs inside Atlassian. QAWarden runs in your own CI. We avoid hosting your content whenever the job can be done without it.</p>
+      </div>
+      <div>
+        <h3>Proof anyone can check</h3>
+        <p>Outputs use open formats: PDFs, JSON manifests, standard SHA-256 hashes and plain Playwright tests. Verifying our work never requires our software.</p>
+      </div>
+      <div>
+        <h3>People make the final call</h3>
+        <p>Our tools suggest and flag. They don't silently change your tests, your pages or your results, and every suggestion comes with the evidence behind it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section band">
+  <div class="container band-grid">
+    <div>
+      <h2>Preparing for an audit?</h2>
+      <p>Start a 30-day free trial of the Audit Evidence Exporter through the Atlassian Marketplace.</p>
+    </div>
+    <div class="actions">
+      <a class="button primary" href="audit-evidence-exporter/">See how it works</a>
+      <a class="button secondary" href="mailto:support@researchtokenlabs.com">Email us</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="./"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+<rect width="30" height="30" rx="7" fill="#12355b"/>
+<path d="M8 9h9.5a4 4 0 0 1 0 8H8z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M13.5 17l5 5.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M8 17v5.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+</svg><span>Research Token Labs</span></a>
+        <p>Software for teams who need to show their work to auditors, reviewers and customers.</p>
+      </div>
+      <div>
+        <h3>Products</h3>
+        <ul>
+          <li><a href="./audit-evidence-exporter/">Audit Evidence Exporter</a></li>
+          <li><a href="./qawarden/">QAWarden</a></li>
+          <li><a href="./screenshot-api/">Screenshot API</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Help</h3>
+        <ul>
+          <li><a href="./support/">Support</a></li>
+          <li><a href="mailto:support@researchtokenlabs.com">support@researchtokenlabs.com</a></li>
+          <li><a href="https://github.com/raphy78626/screenshot-api/issues">Report an issue</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Company</h3>
+        <ul>
+          <li><a href="./company/">About</a></li>
+          <li><a href="./security/">Security</a></li>
+          <li><a href="./privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>&copy; 2026 Research Token Labs</span>
+      <span>This site uses no cookies or analytics.</span>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
