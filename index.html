@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Token Labs: verifiable evidence for software teams</title>
+<meta name="description" content="Research Token Labs builds tools that prove what happened: SHA-256 verified audit evidence for Confluence, and a PR verification gate for Playwright.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f3d3e'/><text x='16' y='22' font-family='Georgia,serif' font-size='17' text-anchor='middle' fill='%23f4efe6'>R</text></svg>">
+<style>
+  :root{
+    --ink:#14201f; --muted:#56635f; --paper:#f6f2ea; --card:#fffdf8; --line:#e2dbcd;
+    --teal:#0f3d3e; --accent:#c2562d; --ok:#2f6f4f;
+    --serif: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans: ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --mono: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:var(--teal)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+  header.top{display:flex;align-items:center;justify-content:space-between;padding:26px 0}
+  .brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:20px;text-decoration:none;color:var(--ink)}
+  .mark{width:34px;height:34px;border-radius:8px;background:var(--teal);color:var(--paper);display:grid;place-items:center;font-family:var(--serif);font-size:19px}
+  nav a{margin-left:26px;text-decoration:none;color:var(--muted);font-size:15px}
+  nav a:hover{color:var(--ink)}
+  .hero{padding:72px 0 64px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+  h1{font-family:var(--serif);font-weight:500;font-size:clamp(38px,5.4vw,62px);line-height:1.06;letter-spacing:-.01em;margin:14px 0 22px;max-width:15ch}
+  .lede{font-size:19px;color:var(--muted);max-width:58ch;margin:0}
+  .hash{margin-top:34px;font-family:var(--mono);font-size:13px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .hash code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 9px;color:var(--teal)}
+  section.product{padding:76px 0;border-bottom:1px solid var(--line)}
+  .grid{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
+  .grid.flip{grid-template-columns:1.15fr 1fr}
+  .grid.flip .copy{order:2}
+  .tag{display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.04em;padding:4px 10px;border-radius:999px;border:1px solid currentColor}
+  .tag.live{color:var(--ok)} .tag.oss{color:var(--accent)} .tag.soon{color:var(--muted)}
+  h2{font-family:var(--serif);font-weight:500;font-size:clamp(28px,3.4vw,38px);line-height:1.15;margin:16px 0 14px}
+  .copy p{color:var(--muted);margin:0 0 18px}
+  ul.points{list-style:none;padding:0;margin:0 0 26px}
+  ul.points li{padding:9px 0 9px 26px;border-top:1px solid var(--line);position:relative;font-size:16px}
+  ul.points li:last-child{border-bottom:1px solid var(--line)}
+  ul.points li::before{content:"";position:absolute;left:4px;top:19px;width:8px;height:8px;border-radius:2px;background:var(--teal)}
+  .actions{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:11px 18px;border-radius:8px;text-decoration:none;font-size:15px;font-weight:600}
+  .btn.primary{background:var(--teal);color:var(--paper)}
+  .btn.primary:hover{background:#0b2e2f}
+  .btn.ghost{border:1px solid var(--line);color:var(--ink);background:var(--card)}
+  .btn.ghost:hover{border-color:var(--muted)}
+  figure{margin:0}
+  figure img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:0 1px 0 rgba(0,0,0,.03),0 18px 40px -22px rgba(20,32,31,.35)}
+  figcaption{font-size:13.5px;color:var(--muted);margin-top:10px}
+  .soon-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:34px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
+  .soon-card h2{margin-top:12px}
+  .soon-card pre{margin:0;font:13px/1.7 var(--mono);color:var(--teal);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow:auto}
+  section.contact{padding:76px 0 40px}
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .cell{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+  .cell h3{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px;font-weight:500}
+  .cell p{margin:0;font-size:15.5px}
+  footer{padding:30px 0 50px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  @media (max-width:860px){
+    .grid,.grid.flip{grid-template-columns:1fr;gap:34px}
+    .grid.flip .copy{order:0}
+    .soon-card{grid-template-columns:1fr}
+    .contact-grid{grid-template-columns:1fr}
+    nav a{margin-left:16px}
+    .hero{padding:48px 0 44px}
+  }
+  @media (max-width:520px){ nav{display:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#"><span class="mark">R</span>Research Token Labs</a>
+    <nav>
+      <a href="#exporter">Audit Evidence Exporter</a>
+      <a href="#qawarden">QAWarden</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Verifiable evidence for software teams</div>
+    <h1>Tools that prove what happened.</h1>
+    <p class="lede">Auditors want proof of what a policy said and when. Reviewers want proof that a pull request didn't break checkout. We build small, focused tools that produce evidence anyone can check for themselves, with no black boxes.</p>
+    <div class="hash"><span>every export ships with</span><code>sha256&nbsp;e49a7de525026b29…</code><span>you can check it yourself</span></div>
+  </section>
+
+  <section class="product" id="exporter">
+    <div class="grid">
+      <div class="copy">
+        <span class="tag live">Confluence Cloud app</span>
+        <h2>Audit Evidence Exporter for Confluence</h2>
+        <p>Export Confluence policy and procedure pages as timestamped PDF bundles with SHA-256 hashes, for SOC&nbsp;2, ISO&nbsp;27001 and internal audits.</p>
+        <ul class="points">
+          <li>One ZIP per export: PDFs, <code>manifest.json</code> and plain-text verification steps</li>
+          <li>Auditors verify with <code>shasum -a 256</code> or <code>Get-FileHash</code>, no special software</li>
+          <li>Runs entirely on Atlassian Forge: your content never leaves your Atlassian site</li>
+          <li>Weekly scheduled capture; 30-day free trial through the Atlassian Marketplace</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="https://raphy78626.github.io/screenshot-api/audit-evidence/">Product details</a>
+          <a class="btn ghost" href="https://raphy78626.github.io/screenshot-api/privacy">Privacy</a>
+          <a class="btn ghost" href="https://raphy78626.github.io/screenshot-api/security">Security</a>
+        </div>
+      </div>
+      <figure>
+        <img src="img/exporter.jpg" width="1280" height="800" alt="Audit Evidence Exporter inside Confluence: an export of five pages, each listed with its version, PDF SHA-256 hash and capture time">
+        <figcaption>An export: every page with its version, PDF hash and capture time.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="product" id="qawarden">
+    <div class="grid flip">
+      <div class="copy">
+        <span class="tag oss">Open source · early access</span>
+        <h2>QAWarden: a verification gate for AI-written pull requests</h2>
+        <p>AI tools write more pull requests than ever. QAWarden checks each one in real Chromium with Playwright, and never lets a real bug pass as a harmless UI change.</p>
+        <ul class="points">
+          <li>Turns real user sessions into plain Playwright tests you own (TypeScript or Python)</li>
+          <li>Tells a real regression from an intentional UI change or a flaky environment</li>
+          <li>Blocks the merge on server errors, JavaScript crashes and layout breaks, with evidence</li>
+          <li>Runs in your own GitHub Actions; personal data is masked before anything is stored</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="mailto:support@researchtokenlabs.com?subject=QAWarden%20early%20access">Request early access</a>
+        </div>
+      </div>
+      <figure>
+        <img src="img/qawarden-gate.jpg" width="1400" height="875" alt="QAWarden pull request check: a renamed button gets a suggested locator patch, while an HTTP 500 and a JavaScript crash block the merge">
+        <figcaption>A pull request check: a renamed button gets a suggested patch, while a server error blocks the merge.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="product" id="api">
+    <div class="soon-card">
+      <div>
+        <span class="tag soon">Coming soon · hosted tier</span>
+        <h2>Screenshot API for AI agents</h2>
+        <p style="color:var(--muted);margin:0">Turn any URL into a PNG, JPEG or PDF from code, or straight from Claude, Cursor and Copilot through an MCP server. The npm package is available today; a hosted API is on the way.</p>
+      </div>
+      <pre>npx screenshot-api-mcp</pre>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="eyebrow">Support</div>
+    <h2 style="margin-bottom:28px">Talk to a person.</h2>
+    <div class="contact-grid">
+      <div class="cell"><h3>Email</h3><p><a href="mailto:support@researchtokenlabs.com">support@researchtokenlabs.com</a></p></div>
+      <div class="cell"><h3>Hours</h3><p>Monday to Friday, 10:00–18:00 IST (UTC+5:30). First response within one business day.</p></div>
+      <div class="cell"><h3>Issues</h3><p><a href="https://github.com/raphy78626/screenshot-api/issues">GitHub issue tracker</a></p></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Research Token Labs</span>
+    <span>This site sets no cookies and runs no trackers.</span>
+  </footer>
+</div>
+</body>
+</html>
