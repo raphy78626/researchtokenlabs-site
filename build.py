@@ -118,7 +118,7 @@ def build() -> None:
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>if(location.protocol==="http:"&&/(^|\.)researchtokenlabs\.com$/.test(location.hostname))location.replace("https://researchtokenlabs.com"+location.pathname+location.search+location.hash)</script>
+<script>if(location.protocol==="http:"&&location.hostname.slice(-21)==="researchtokenlabs.com")location.replace("https://researchtokenlabs.com"+location.pathname+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{meta["description"]}">
